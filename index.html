@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALPHA FITNESS // UNLEASH YOUR STRENGTH</title>
+  <meta name="description" content="Transform your body, unlock your potential, and become the best version of yourself. Premium scroll-driven gym experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader-overlay">
+    <div class="preloader-content">
+      <div class="brand-glitch-container">
+        <div class="brand-title">ALPHA</div>
+        <div class="brand-subtitle">FITNESS</div>
+      </div>
+      
+      <div class="loading-ring-container">
+        <svg class="loading-ring" width="120" height="120">
+          <circle class="ring-bg" cx="60" cy="60" r="52" stroke-width="6" fill="transparent"/>
+          <circle id="progress-circle" class="ring-progress" cx="60" cy="60" r="52" stroke-width="6" fill="transparent"/>
+        </svg>
+        <div id="preloader-percent" class="loading-percentage">0%</div>
+      </div>
+      
+      <div id="preloader-status" class="loading-status">ESTABLISHING BRAIN COMM-LINK...</div>
+    </div>
+  </div>
+
+  <!-- Header Section (Navbar) -->
+  <header class="app-header">
+    <a href="index.html" class="header-logo" id="nav-logo">
+      <span class="logo-title">ALPHA</span>
+      <span class="logo-subtitle">FITNESS</span>
+    </a>
+    <nav class="header-nav" id="desktop-nav">
+      <a href="index.html" class="nav-link active">HOME</a>
+      <a href="about.html" class="nav-link">ABOUT</a>
+      <a href="#" class="nav-link">PROGRAMS</a>
+      <a href="#" class="nav-link">MEMBERSHIP</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cta-button-join" id="btn-join-now">JOIN NOW</button>
+    </div>
+  </header>
+
+  <!-- Left Social Sidebar -->
+  <div class="left-social-sidebar" id="left-social-sidebar">
+    <div class="social-line"></div>
+    <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+    <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://youtube.com" target="_blank" class="social-icon" aria-label="YouTube">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><polyline points="10 15 15 12 10 9"/></svg>
+    </a>
+    <div class="social-line"></div>
+  </div>
+
+  <!-- Right Stats Sidebar Panel -->
+  <div class="right-stats-panel" id="right-stats-panel">
+    <div class="stats-item" id="stat-members">
+      <span class="stat-number">500+</span>
+      <div class="stat-separator"></div>
+      <span class="stat-label">HAPPY MEMBERS</span>
+    </div>
+    <div class="stats-item" id="stat-trainers">
+      <span class="stat-number">25+</span>
+      <div class="stat-separator"></div>
+      <span class="stat-label">EXPERT TRAINERS</span>
+    </div>
+    <div class="stats-item" id="stat-years">
+      <span class="stat-number">10+</span>
+      <div class="stat-separator"></div>
+      <span class="stat-label">YEARS OF EXCELLENCE</span>
+    </div>
+  </div>
+
+  <!-- Telemetry HUD widget (Tactical Overlay) -->
+  <div class="telemetry-dashboard">
+    <div class="telemetry-header">ATHLETE TELEMETRY</div>
+    <div class="telemetry-grid">
+      <div class="telemetry-item">
+        <div class="telemetry-label">HEART RATE</div>
+        <div class="telemetry-value"><span id="telemetry-hr">0</span> <span class="unit">BPM</span></div>
+      </div>
+      <div class="telemetry-item">
+        <div class="telemetry-label">VELOCITY</div>
+        <div class="telemetry-value"><span id="telemetry-speed">0.0</span> <span class="unit">KM/H</span></div>
+      </div>
+      <div class="telemetry-item">
+        <div class="telemetry-label">POWER OUTPUT</div>
+        <div class="telemetry-value"><span id="telemetry-power">0</span> <span class="unit">WATT</span></div>
+      </div>
+      <div class="telemetry-item">
+        <div class="telemetry-label">WALK CYCLE</div>
+        <div class="telemetry-value"><span id="telemetry-frame">0</span><span class="total">/240</span></div>
+      </div>
+    </div>
+    <div class="telemetry-status-container">
+      <span class="pulse-indicator"></span>
+      <span id="telemetry-status" class="telemetry-status-text">INITIALIZING HUD...</span>
+    </div>
+  </div>
+
+  <!-- Sticky Visual Canvas & Cinematic Lighting Layer -->
+  <div class="canvas-container">
+    <div id="vignette-overlay" class="vignette-glow"></div>
+    <div class="red-atmosphere"></div>
+    
+    <!-- Neon Gym Ceiling Light Fixtures -->
+    <div class="ceiling-neon-strip main" id="neon-strip-ceiling-main"></div>
+    <div class="ceiling-neon-strip secondary" id="neon-strip-ceiling-secondary"></div>
+    
+    <!-- Red Accent Backlighting fixtures -->
+    <div class="gym-accent-light fixture-1"></div>
+    <div class="gym-accent-light fixture-2"></div>
+    
+    <canvas id="animation-canvas"></canvas>
+  </div>
+
+  <!-- Interactive Content Layout & Navigation Nodes -->
+  <main class="scroll-wrapper">
+
+    <!-- Screen 1: React Hero Landing Area (Fixed on Screen) -->
+    <section id="home" class="scroll-section hero-section">
+      <div class="hero-title-block" id="hero-title-block">
+        <div class="hero-subheading" id="hero-subheading">
+          <span class="subheading-text">BE STRONGER EVERY DAY</span>
+        </div>
+        
+        <div class="hero-main-typography" id="hero-main-typography">
+          <h1 class="word-unleash text-grunge" id="word-unleash">UNLEASH</h1>
+          <h1 class="word-your text-grunge-red" id="word-your">YOUR</h1>
+          <h1 class="word-strength text-grunge" id="word-strength">STRENGTH</h1>
+        </div>
+        
+        <div class="hero-desc-block" id="hero-desc-block">
+          <div class="desc-accent-bar"></div>
+          <p class="desc-text">
+            Transform your body, unlock your potential<br>and become the best version of yourself.
+          </p>
+        </div>
+        
+        <div class="hero-cta-buttons" id="hero-cta-buttons">
+          <button class="btn-start-journey" id="btn-start-journey">
+            <span>START YOUR JOURNEY</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button class="btn-explore-programs" id="btn-explore-programs">EXPLORE PROGRAMS</button>
+        </div>
+      </div>
+
+      <!-- Bottom controls (Scroll mouse indicator only) -->
+      <div class="bottom-actions-container" id="bottom-actions-container">
+        <div class="scroll-down-indicator" id="scroll-down-indicator">
+          <div class="mouse-frame" id="mouse-frame">
+            <div class="mouse-scroll-wheel-dot" id="mouse-scroll-wheel-dot"></div>
+          </div>
+          <span class="scroll-down-text">SCROLL DOWN</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
